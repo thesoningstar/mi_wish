@@ -110,7 +110,7 @@ svg{display:block}
       <section id="t-wish" class="f">
         <label><span class="lab">My wish for 2027</span><textarea id="wish" maxlength="80" rows="3" placeholder="Write your wish in English!"></textarea></label>
         <div><span class="lab">Need a start? Tap one</span><div class="row" id="eng" style="margin-bottom:0"><button type="button">In 2027, I will</button><button type="button">My goal is</button><button type="button">I want to</button><button type="button">Happy New Year!</button></div></div>
-        <label><span class="lab">Name (your real name)</span><input type="text" id="name" maxlength="12" placeholder="We use this name to give you your dollars" autocomplete="off"></label>
+        <label><span class="lab">English name and last name</span><input type="text" id="name" maxlength="20" placeholder="Example: Kate Kim" autocomplete="off"></label>
         <label><span class="lab">Class code (your teacher types this)</span><input type="text" id="gate" maxlength="12" placeholder="All done? Call your teacher" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
         <div><span class="lab">Font</span><div class="row" id="fonts" style="margin-bottom:0"></div></div>
       </section>
@@ -138,7 +138,7 @@ svg{display:block}
         <p id="note" class="note" role="status"></p>
         <p id="luck"></p>
         <button id="send" type="button" class="go">Launch my lantern &amp; win dollars</button>
-        <p style="margin:0;color:var(--sub)">Everyone has a 5% chance to win $5! Your chance to win $2 goes up from 10% to 40% as you add more drawings and stickers. Everyone else gets $1. You can join only once. Your name and wish will be shown on the TV. <span class="ver">v1.3</span></p>
+        <p style="margin:0;color:var(--sub)">Everyone has a 5% chance to win $5! Your chance to win $2 goes up from 10% to 40% as you add more drawings and stickers. Everyone else gets $1. You can join only once. Your name and wish will be shown on the TV. <span class="ver">v1.4</span></p>
       </div>
     </div>
   </div>
@@ -162,14 +162,14 @@ svg{display:block}
       <p id="song"></p>
       <div><button id="bgm" type="button">Music</button><input id="bgmv" type="range" min="0" max="100" aria-label="Music volume"></div>
       <div><button id="alm" type="button">Alerts</button><input id="almv" type="range" min="0" max="100" aria-label="Alert volume"></div>
-      <div><button id="nextsong" type="button">Next song</button><button id="trysnd" type="button">Test alert</button><span class="ver">v1.3</span></div>
+      <div><button id="nextsong" type="button">Next song</button><button id="trysnd" type="button">Test alert</button><span class="ver">v1.4</span></div>
     </div>
     <button id="sndbtn" type="button" aria-label="Sound settings" aria-expanded="false"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button></div>
   <div id="tvin" hidden><div><h2>Open the TV screen</h2><p id="tvmsg">Sign in once with a teacher account.</p><button id="tvgo" class="go">Sign in with Google</button></div></div>
 </main>
 
 <main id="admin" hidden>
-  <h1>새해 소망 관리 <span class="ver">v1.3</span></h1>
+  <h1>새해 소망 관리 <span class="ver">v1.4</span></h1>
   <div id="login"><button id="ago" class="go">구글로 로그인</button></div>
   <p id="anote" role="status"></p>
   <div id="panel" hidden><div class="row"><a class="btn" href="#tv" target="_blank">TV 화면 새 창으로 열기</a><button id="bye">로그아웃</button></div>
@@ -252,7 +252,7 @@ const ink=a=>(a||[]).map(k=>k.s?`<g transform="translate(${k.x-k.z/2} ${k.y-k.z/
 function obj(o,part='all'){
  const s=SH[o.shape]||SH.sky,id='k'+(++uid),t=auto(o.c1),tc=o.tc==='auto'?t:o.tc,halo=o.c1,p=PT[o.pat]&&PT[o.pat][1];let tx='';
  if(part==='all')tx=`<g font-family='${fam(o.f)}' font-weight="${(FT[o.f]||FT.jua)[2]}" text-anchor="middle" fill="${tc}" stroke="${halo}" stroke-width="12" stroke-linejoin="round" paint-order="stroke">${lines(o).map(l=>`<text x="${l.x}" y="${l.y}" font-size="${l.px}">${esc(l.t)}</text>`).join('')}</g>`;
- if(part==='mini'){const n=[...o.name].length,z=Math.min(180,s.b[2]*1.22/n);tx=`<text x="${s.b[0]}" y="${s.b[1]+z*.36}" font-size="${z}" font-family='${fam('jua')}' text-anchor="middle" fill="${tc}" stroke="${halo}" stroke-width="26" stroke-linejoin="round" paint-order="stroke">${esc(o.name)}</text>`}
+ if(part==='mini'){const N=/^[\x20-\x7e]+$/.test(o.name)?o.name.split(' '):[o.name],W=Math.max(...N.map(t=>[...t].reduce((a,c)=>a+(c>'\x7f'?1:/[MWmw]/.test(c)?.86:/[ijltfI]/.test(c)?.36:.6),0))),z=Math.min(N.length>1?s.b[3]*.6:180,s.b[2]*1.16/W);tx=`<g font-size="${z}" font-family='${fam('jua')}' text-anchor="middle" fill="${tc}" stroke="${halo}" stroke-width="26" stroke-linejoin="round" paint-order="stroke">${N.map((t,i)=>`<text x="${s.b[0]}" y="${s.b[1]+z*(.36+(i-(N.length-1)/2)*.95)}">${esc(t)}</text>`).join('')}</g>`}
  let a='',b='';
  if(p){const[z,m]=p(o.c2);a=`<pattern id="p${id}" width="${z}" height="${z===104?120:z}" patternUnits="userSpaceOnUse">${m}</pattern>`}
  const clip=`<clipPath id="${id}">${s.d}</clipPath>`;
@@ -314,8 +314,9 @@ async function post(_,q){
  const fetch=(u,o={})=>window.fetch(u,{...o,cache:'no-store',signal:AbortSignal.timeout(15000)}); // TIMEOUT
  if(!FIREBASE)throw Error('The site is not connected yet. Please tell your teacher.');
  const k=nk(q.name),U=p=>FIREBASE.databaseURL.replace(/\/$/,'')+'/'+p+'.json';
- if(k.length<2||!/^[\p{L} ]+$/u.test(q.name))throw Error('Please type your real name. Use letters only.');
+ if(k.length<2||!/^[\p{L} ]+$/u.test(q.name))throw Error('Please use letters only in your name.');
  if(!/^[\p{L}\p{N}]+$/u.test(q.code)||!(await fetch(U('gate/'+encodeURIComponent(q.code)))).ok)throw Error('The class code is wrong. Please ask your teacher.');
+ if(/^[A-Za-z]+$/.test(q.name))throw Error('Please add your last name too. Example: '+q.name+' Kim');
  const K=encodeURIComponent(k),seen=async()=>{const r=await fetch(U('draw/'+K));if(!r.ok)throw Error('We cannot connect. Please tell your teacher.');return r.json()};
  const before=await seen(),now={'.sv':'timestamp'};
  const art=JSON.stringify(q.art);
@@ -323,7 +324,7 @@ async function post(_,q){
  const body={['cards/'+k]:{name:q.name,wish:q.wish,card:'red',art,code:q.code,t:now}};
  if(!before)body['draw/'+k]=now;
  const r=await fetch(U(''),{method:'PATCH',body:JSON.stringify(body)});
- if(!r.ok)throw Error(await seen()?q.name+' has already joined. You can join only once.':'We could not send your wish. Please tell your teacher.');
+ if(!r.ok)throw Error(await seen()?q.name+' has already joined. You can join only once.':q.name.length>12?'Your name is too long. Please use only the first letter of your last name.':'We could not send your wish. Please tell your teacher.');
  return{coin:coinOf(await seen(),safeArt(art))};
 }
 /* 선생님: 구글 로그인 후 실시간으로 받아 보기 */
